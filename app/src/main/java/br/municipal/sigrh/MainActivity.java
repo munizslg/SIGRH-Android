@@ -1,0 +1,6 @@
+package br.municipal.sigrh;
+import android.app.Activity; import android.os.Bundle; import android.webkit.*; import java.io.*;
+public class MainActivity extends Activity {
+ public void onCreate(Bundle b){super.onCreate(b); WebView w=new WebView(this); setContentView(w); w.getSettings().setJavaScriptEnabled(true); w.getSettings().setDomStorageEnabled(true); w.getSettings().setAllowFileAccess(false); w.getSettings().setAllowContentAccess(false); w.setWebChromeClient(new WebChromeClient());
+ w.setWebViewClient(new WebViewClient(){public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){return true;} public WebResourceResponse shouldInterceptRequest(WebView v,WebResourceRequest r){if("https://app.sigrh.invalid/index.html".equals(r.getUrl().toString()))try{return new WebResourceResponse("text/html","UTF-8",getAssets().open("index.html"));}catch(IOException e){} return new WebResourceResponse("text/plain","UTF-8",new ByteArrayInputStream(new byte[0]));}}); w.loadUrl("https://app.sigrh.invalid/index.html");}
+}
